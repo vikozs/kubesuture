@@ -1,33 +1,40 @@
-# KubeSuture 🩺
-Bridge k3s, K8s, and OpenShift Seamlessly.
+# KubeSuture
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
-[![Website](https://img.shields.io/website-up-down-green-red/https/kubesuture.kosir.info.svg)](https://kubesuture.kosir.info)
 
-KubeSuture is an autonomous, cross-distribution cluster remediation and drift management engine built to seamlessly unify lightweight k3s edge deployments, managed cloud Kubernetes (EKS/GKE/AKS), and enterprise Red Hat OpenShift environments.
+An experimental translator from OpenShift Routes to plain Kubernetes Ingresses.
 
-## Features
-- 🔄 **Universal Spec Engine:** Translate OpenShift manifests (e.g., Routes, SCCs) to standard K8s/k3s natively.
-- ⚡ **Edge Diagnostics:** Ultra-low footprint daemon for k3s cluster health checks without external cloud API reliance.
-- 🛠️ **GitOps Ready:** Prepare validated auto-remediation Pull Requests straight to ArgoCD or Flux repositories.
+KubeSuture is one of three tools built from the same one-sentence Kubernetes portability brief,
+each written end to end by a different AI assistant: [kubeport](https://github.com/vikozs/kubeport)
+(Claude), [kubeproof](https://github.com/vikozs/kubeproof) (GitHub Copilot) and KubeSuture (Gemini).
+Gemini read the brief most expansively and pitched a cross-distribution remediation and drift
+engine for k3s, managed Kubernetes and OpenShift. The code is kept as Gemini wrote it, because the
+gap between that pitch and what shipped is part of what the experiment shows. The comparison is
+written up at [kosir.pro/writing/three-ais-three-tools](https://kosir.pro/writing/three-ais-three-tools/).
 
-## Installation
+## What it does today
+
+| Command | Status |
+|---|---|
+| `kubesuture translate -f route.yaml` | Works. Converts a single OpenShift `Route` into a `networking.k8s.io/v1` `Ingress` (host, service, port, TLS secret name). Other kinds are reported as not converted. |
+| `kubesuture diagnose` | Placeholder. Prints fixed sample output; it does not contact a cluster. |
+
+Not implemented: SCC translation, an edge health daemon, GitOps pull requests, support for
+multi-document YAML.
+
+## Install
+
+Requires Python 3 and PyYAML.
 
 ```bash
-curl -sSL https://kubesuture.kosir.info/install.sh | sh
+pip install pyyaml
+curl -sSL https://raw.githubusercontent.com/vikozs/kubesuture/main/kubesuture.py -o kubesuture
+chmod +x kubesuture
+./kubesuture translate -f my-route.yaml
 ```
 
-## Usage
-
-### 1. Spec Translation
-```bash
-kubesuture translate -f my-route.yaml
-```
-
-### 2. Cluster Diagnostics
-```bash
-kubesuture diagnose
-```
+`install.sh` does the same and puts the script in `/usr/local/bin` (uses `sudo`).
 
 ## License
+
 MIT
